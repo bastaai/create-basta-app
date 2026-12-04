@@ -14,8 +14,14 @@ export function createProject({ template, name }) {
   // 1. Create the project directory
   fs.mkdirSync(projectDir);
 
-  // 2. Copy template
-  fs.cpSync(templateDir, projectDir, { recursive: true });
+  // 2. Copy template; local env files can hold real keys, so only .env.example ships
+  fs.cpSync(templateDir, projectDir, {
+    recursive: true,
+    filter: (src) => {
+      const base = path.basename(src);
+      return !base.startsWith(".env") || base === ".env.example";
+    },
+  });
 
   // 3. Explicitly copy dotfiles that might be missed
   const dotfiles = [".env.example", ".gitignore"];
