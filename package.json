@@ -10,7 +10,12 @@
     "src",
     "templates",
     "!**/.env*",
-    "templates/**/.env.example"
+    "templates/**/.env.example",
+    "!**/node_modules",
+    "!**/.next",
+    "!**/.vercel",
+    "!**/.pnpm-store",
+    "!**/.DS_Store"
   ],
   "dependencies": {
     "@bastaai/basta-js": "1.0.0-alpha.6",
