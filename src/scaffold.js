@@ -14,18 +14,23 @@ export function createProject({ template, name }) {
   // 1. Create the project directory
   fs.mkdirSync(projectDir);
 
-  // 2. Copy template
-  fs.cpSync(templateDir, projectDir, { recursive: true });
+  // 2. Copy template; local env files can hold real keys, so only .env.example ships
+  const skip = new Set(["node_modules", ".next", ".vercel", ".pnpm-store", ".DS_Store", "gitignore"]);
+  fs.cpSync(templateDir, projectDir, {
+    recursive: true,
+    filter: (src) => {
+      const base = path.basename(src);
+      if (skip.has(base)) return false;
+      return !base.startsWith(".env") || base === ".env.example";
+    },
+  });
 
-  // 3. Explicitly copy dotfiles that might be missed
-  const dotfiles = [".env.example", ".gitignore"];
-  for (const dotfile of dotfiles) {
-    const sourcePath = path.join(templateDir, dotfile);
-    const destPath = path.join(projectDir, dotfile);
-    if (fs.existsSync(sourcePath)) {
-      fs.copyFileSync(sourcePath, destPath);
-    }
+  // 3. npm never packs .gitignore, so it ships as "gitignore"; without it git commits .env.local
+  const gitignore = path.join(templateDir, "gitignore");
+  if (!fs.existsSync(gitignore)) {
+    throw new Error(`template ${template} is missing its gitignore`);
   }
+  fs.copyFileSync(gitignore, path.join(projectDir, ".gitignore"));
 
   console.log(`\n✅ Created project in ${projectDir}`);
   return projectDir;

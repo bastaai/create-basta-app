@@ -1,0 +1,7 @@
+node_modules
+.next
+.vercel
+.pnpm-store
+.DS_Store
+.env*
+!.env.example

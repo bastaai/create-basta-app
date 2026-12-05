@@ -5,6 +5,18 @@
     "create-basta-app": "bin/cli.js"
   },
   "type": "module",
+  "files": [
+    "bin",
+    "src",
+    "templates",
+    "!**/.env*",
+    "templates/**/.env.example",
+    "!**/node_modules",
+    "!**/.next",
+    "!**/.vercel",
+    "!**/.pnpm-store",
+    "!**/.DS_Store"
+  ],
   "dependencies": {
     "@bastaai/basta-js": "1.0.0-alpha.6",
     "commander": "14.0.2",
